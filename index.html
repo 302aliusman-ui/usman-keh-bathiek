@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usman Ki Bethak — The Place You Read About</title>
+<meta name="description" content="A little digital experience inspired by Usman Ki Bethak, Gali Surjan Singh, in the Walled City of Lahore — made just because someone remembered.">
+<meta name="theme-color" content="#120c07">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b1209'/%3E%3Cpath d='M20 50 V30 a12 12 0 0 1 24 0 V50' fill='none' stroke='%23d3a44e' stroke-width='4'/%3E%3Cpath d='M24 50 V32 a8 8 0 0 1 16 0 V50' fill='none' stroke='%23f0d9a0' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* ============ tokens ============ */
+:root{
+  --gold:#d3a44e; --gold-2:#f0d9a0; --gold-deep:#a97c2a;
+  --cream:#f1e6cf; --cream-dim:rgba(241,230,207,.74);
+  --bg:#120c07; --bg-2:#1b1209;
+  --burg:#5f1622; --burg-2:#7d2430;
+  --line:rgba(211,164,78,.30);
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --disp:'Cinzel','Times New Roman',serif;
+  --hand:'Caveat','Segoe Script',cursive;
+  --sig:'Great Vibes','Brush Script MT',cursive;
+  --type:'Special Elite','Courier New',monospace;
+  --urdu:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(120% 90% at 50% 0%, #1d1309, #0e0906 62%),
+    #0e0906;
+  color:var(--cream);
+  font-family:var(--serif);
+  font-size:17px;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden}
+::selection{background:rgba(211,164,78,.4);color:#fff8e8}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#0c0805}
+::-webkit-scrollbar-thumb{background:linear-gradient(#8a6526,#5a3d16);border-radius:6px}
+a{color:var(--gold)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px dashed var(--gold-2);outline-offset:3px;border-radius:4px}
+img{max-width:100%}
+
+/* ============ fixed atmosphere layers ============ */
+#dust{position:fixed;inset:0;z-index:70;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:95;pointer-events:none;background:var(--noise);opacity:.05}
+.grain::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 45%, transparent 55%, rgba(0,0,0,.5))}
+
+/* ============ audio toggle ============ */
+#audioBtn{
+  position:fixed;top:14px;right:14px;z-index:80;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(20,13,7,.8);border:1px solid var(--line);
+  color:var(--gold);transition:.3s;backdrop-filter:blur(4px);
+}
+#audioBtn:hover{border-color:var(--gold);color:var(--gold-2);box-shadow:0 0 18px rgba(211,164,78,.25)}
+#audioBtn svg{width:22px;height:22px}
+#audioBtn .i-on{display:none}
+#audioBtn.on .i-on{display:block}
+#audioBtn.on .i-off{display:none}
+#audioHint{position:fixed;top:66px;right:16px;z-index:80;font-style:italic;font-size:.78rem;color:var(--cream-dim);
+  transition:opacity .6s;pointer-events:none;text-shadow:0 1px 4px #000}
+#audioHint.off{opacity:0}
+
+/* ============ shared type ============ */
+.wrap{max-width:1060px;margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2rem)}
+section{padding-block:clamp(3.4rem,9vh,6rem)}
+.head{max-width:740px;margin:0 auto 2.8rem;text-align:center}
+.kicker{display:inline-flex;align-items:center;gap:.9rem;font-family:var(--disp);font-size:.7rem;
+  letter-spacing:.34em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.kicker::before,.kicker::after{content:'';height:1px;width:44px;background:linear-gradient(90deg,transparent,var(--gold))}
+.kicker::after{background:linear-gradient(90deg,var(--gold),transparent)}
+h2{font-family:var(--disp);font-weight:700;font-size:clamp(1.7rem,4.6vw,2.7rem);color:var(--cream);
+  margin:.8rem 0 .5rem;letter-spacing:.04em}
+.lede{font-size:clamp(1.02rem,2.4vw,1.22rem);font-style:italic;color:var(--cream-dim);line-height:1.75}
+.urdu-accent{font-family:var(--urdu);color:var(--gold-2);opacity:.85;font-size:1.05rem;margin-top:.5rem;line-height:2.1}
+.divider{display:flex;justify-content:center;padding:.4rem 0;color:rgba(211,164,78,.55)}
+.divider svg{width:min(260px,70vw);height:20px}
+
+[data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .95s ease,transform .95s ease}
+[data-reveal].in{opacity:1;transform:none}
+
+/* ============ THE DOOR ============ */
+#doorScene{
+  position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(1.1rem,3vh,1.8rem);padding:5vh 5vw;overflow:hidden;text-align:center;
+  background:radial-gradient(1100px 760px at 50% 40%, #2a1c10, #0c0805 72%);
+  transition:opacity .95s ease,transform .95s ease;
+}
+#doorScene.away{opacity:0;transform:scale(1.05);pointer-events:none}
+#doorScene::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 110% at 50% 42%, transparent 52%, rgba(0,0,0,.72))}
+.lantern{position:absolute;top:0;z-index:1;width:56px;transform-origin:top center;animation:sway 6s ease-in-out infinite alternate}
+.lantern.l1{left:4%}
+.lantern.l2{right:4%;animation-duration:7.2s;animation-delay:.9s}
+.lantern .cord{display:block;width:2px;height:clamp(28px,5vh,54px);margin:0 auto;background:linear-gradient(#5a3d1c,#3a2610)}
+.lantern svg{width:100%;display:block;color:#6e4c1a;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.lantern .glow{position:absolute;left:50%;top:58%;width:130px;height:150px;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side, rgba(255,196,100,.4), rgba(255,170,70,.12) 55%, transparent);
+  filter:blur(8px);animation:flick 3.8s infinite;border-radius:50%}
+@keyframes sway{from{transform:rotate(-3.2deg)}to{transform:rotate(3.2deg)}}
+@keyframes flick{
+  0%,100%{opacity:.85}6%{opacity:.6}9%{opacity:.95}14%{opacity:.7}20%{opacity:.9}
+  26%{opacity:.62}32%{opacity:.88}44%{opacity:.7}58%{opacity:.9}70%{opacity:.62}82%{opacity:.92}
+}
+.door-stage{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.arch{
+  width:min(470px,84vw);height:clamp(42px,7vh,60px);display:grid;place-items:center;position:relative;z-index:3;
+  background:linear-gradient(180deg,#33200f,#241507);border:1px solid rgba(211,164,78,.35);border-bottom:none;
+  border-radius:64px 64px 0 0 / 58px 58px 0 0;
+  box-shadow:0 -8px 26px rgba(0,0,0,.55), inset 0 2px 0 rgba(240,217,160,.22);
+}
+.arch span{font-family:var(--urdu);color:#e9cf9a;font-size:clamp(.95rem,2.6vw,1.1rem);text-shadow:0 2px 5px rgba(0,0,0,.8);line-height:1}
+.doorway{
+  width:min(440px,80vw);height:clamp(300px,52vh,540px);
+  padding:clamp(12px,2vw,18px);border-radius:10px 10px 4px 4px;position:relative;z-index:2;
+  background:
+    var(--noise),
+    repeating-linear-gradient(90deg,#4a2c14 0 40px,#3a2210 40px 43px,#42270f 43px 82px),
+    linear-gradient(180deg,#3a2210,#241507);
+  background-blend-mode:overlay,normal,normal;
+  box-shadow:0 34px 90px rgba(0,0,0,.75), inset 0 0 0 2px rgba(211,164,78,.25), inset 0 0 0 10px rgba(0,0,0,.25);
+  transition:transform 2.4s ease;
+}
+#doorScene.open .doorway{transform:scale(1.06)}
+.door-inner{position:relative;width:100%;height:100%;overflow:hidden;background:#060302;perspective:1400px}
+.door-light{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 2.2s ease .3s;
+  background:radial-gradient(58% 52% at 50% 62%, rgba(255,224,166,.95), rgba(214,150,64,.5) 45%, rgba(90,48,12,.26) 72%, transparent 100%);}
+#doorScene.open .door-light{opacity:1;animation:flick 5s infinite}
+.glimpse{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:74%;z-index:0;opacity:.85}
+.leaf{position:absolute;top:0;bottom:0;width:50%;z-index:2;transform-style:preserve-3d;
+  transition:transform 2.5s cubic-bezier(.62,.02,.28,1)}
+.leaf.left{left:0;transform-origin:left center}
+.leaf.right{right:0;transform-origin:right center}
+#doorScene.open .leaf.left{transform:rotateY(-106deg)}
+#doorScene.open .leaf.right{transform:rotateY(106deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:3px;
+  background:
+    var(--noise),
+    repeating-linear-gradient(90deg,#4a2c14 0 34px,#3a2210 34px 37px,#42270f 37px 70px),
+    linear-gradient(180deg, rgba(255,214,150,.09), rgba(0,0,0,.38));
+  background-blend-mode:overlay,normal,normal;
+}
+.face.f-back{transform:rotateY(180deg);background:linear-gradient(180deg,#241507,#170d05)}
+.face.f-front::before{content:'';position:absolute;inset:clamp(10px,2vw,16px);border:2px solid rgba(211,164,78,.38);border-radius:6px;
+  box-shadow:inset 0 0 0 5px rgba(0,0,0,.22), inset 0 12px 26px rgba(0,0,0,.4), 0 0 0 5px rgba(0,0,0,.18)}
+.medal{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:44%;color:rgba(230,194,122,.55)}
+.studs{position:absolute;top:30px;left:22px;width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#eec87e,#9a6b2c 55%,#3d2a10);
+  box-shadow:0 46px #b98a3c,0 92px #b98a3c,0 138px #b98a3c,0 184px #b98a3c,0 230px #b98a3c,0 276px #b98a3c,0 322px #b98a3c}
+.leaf.right .studs{left:auto;right:22px}
+.ring{position:absolute;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;
+  border:4px solid;border-color:#d8b268 #7e5622 #5f3f16 #d8b268;
+  box-shadow:0 3px 8px rgba(0,0,0,.55), inset 0 1px 2px rgba(255,236,190,.35)}
+.leaf.left .ring{right:20px}
+.leaf.right .ring{left:20px}
+.ring::after{content:'';position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#e6c27a,#6e4c1a)}
+.threshold{height:14px;width:100%;border-radius:0 0 6px 6px;margin-top:-1px;
+  background:linear-gradient(180deg,#57452f,#2e2214);box-shadow:0 10px 20px rgba(0,0,0,.6), inset 0 1px 0 rgba(240,217,160,.2)}
+.intro-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:clamp(.5rem,1.4vh,1rem);max-width:720px}
+.intro-copy p{color:var(--cream-dim);font-style:italic;font-size:clamp(1rem,2.6vw,1.3rem);text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.intro-copy .l3{font-family:var(--disp);font-style:normal;letter-spacing:.16em;color:var(--gold-2);font-size:clamp(.86rem,2.2vw,1.08rem);text-transform:uppercase}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.intro-copy .l1{animation:rise 1.3s .4s both}
+.intro-copy .l2{animation:rise 1.3s 1.3s both}
+.intro-copy .l3{animation:rise 1.3s 2.4s both}
+#discover{
+  margin-top:clamp(.5rem,1.6vh,1.1rem);padding:1em 2.1em;border-radius:6px;
+  font-family:var(--disp);letter-spacing:.18em;font-size:clamp(.9rem,2.4vw,1.02rem);
+  color:var(--gold-2);border:1px solid var(--gold);
+  background:linear-gradient(180deg, rgba(211,164,78,.14), rgba(211,164,78,.04));
+  transition:.35s;animation:rise 1.2s 3.2s both;position:relative;overflow:hidden;
+}
+#discover:hover{color:#1d1206;background:linear-gradient(180deg,#f2d79a,#caa25a);box-shadow:0 10px 30px rgba(211,164,78,.35)}
+#discover::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:40%;
+  background:linear-gradient(100deg,transparent,rgba(255,244,214,.5),transparent);transform:skewX(-18deg);transition:left .7s ease}
+#discover:hover::after{left:140%}
+.hint{font-size:.75rem;color:rgba(241,230,207,.5);font-style:italic;animation:rise 1.2s 3.8s both}
+
+/* ============ THE BOOK ============ */
+#reveal{min-height:100vh;min-height:100svh;display:grid;place-items:center;position:relative}
+.book{position:relative;width:min(680px,92vw);aspect-ratio:10/7;perspective:1700px;transform-style:preserve-3d}
+.book::after{content:'';position:absolute;left:7%;right:7%;bottom:-26px;height:34px;z-index:1;
+  background:radial-gradient(closest-side, rgba(0,0,0,.55), transparent 72%)}
+.page{position:absolute;top:2.5%;bottom:2.5%;width:48.5%;z-index:2;
+  background:
+    var(--noise),
+    linear-gradient(180deg,#f7edd8,#ecd9b0);
+  background-blend-mode:multiply,normal;
+  box-shadow:0 14px 44px rgba(0,0,0,.45);
+}
+.page.left{left:1.5%;border-radius:8px 2px 2px 8px}
+.page.right{right:1.5%;border-radius:2px 8px 8px 2px}
+.page.left::after{content:'';position:absolute;top:0;bottom:0;right:0;width:16%;
+  background:linear-gradient(270deg, rgba(90,56,18,.22), transparent)}
+.page.right::after{content:'';position:absolute;top:0;bottom:0;left:0;width:16%;
+  background:linear-gradient(90deg, rgba(90,56,18,.22), transparent)}
+.p-in{position:absolute;inset:0;padding:clamp(1rem,4vw,2.2rem);display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;gap:clamp(.5rem,1.6vh,1rem);color:#3a2a14;
+  opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.book.open .page.left .p-in{opacity:1;transform:none;transition-delay:1.4s}
+.book.open .page.right .p-in{opacity:1;transform:none;transition-delay:1.1s}
+.pg-kick{font-family:var(--disp);font-size:.62rem;letter-spacing:.3em;color:#8a5f1d;text-transform:uppercase}
+.page h3{font-family:var(--disp);font-weight:700;font-size:clamp(.92rem,2.5vw,1.35rem);letter-spacing:.14em;color:#5a3d16;line-height:1.5}
+.page .orn{width:min(200px,68%);height:16px;color:#a97c2a}
+.u-line{font-family:var(--urdu);color:#6d4a17;font-size:clamp(1.05rem,3vw,1.45rem);direction:rtl;line-height:2}
+.gilt{font-family:var(--disp);font-weight:900;font-size:clamp(1.35rem,5.6vw,2.9rem);line-height:1.25;letter-spacing:.1em;
+  background:linear-gradient(180deg,#8a5f1d,#d3a44e 42%,#f2d79a 56%,#b98a3c);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.gilt span{display:inline-block;opacity:0;transform:translateY(12px)}
+.book.open .gilt span{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease;
+  transition-delay:calc(1.7s + var(--i)*.055s)}
+.sub{font-style:italic;color:#6d5424;font-size:clamp(.86rem,2.3vw,1.08rem);opacity:0;transform:translateY(8px)}
+.book.open .sub{opacity:1;transform:none;transition:.9s ease 3s}
+.cov{position:absolute;top:0;bottom:0;width:50%;z-index:6;backface-visibility:hidden;
+  background:
+    var(--noise),
+    radial-gradient(120% 120% at 50% 30%, rgba(255,214,150,.08), transparent 60%),
+    linear-gradient(135deg,#5c1f26,#3f1218 58%,#4c1a20);
+  background-blend-mode:soft-light,normal,normal;
+  box-shadow:0 18px 44px rgba(0,0,0,.55);
+  transition:transform 2.3s cubic-bezier(.62,.02,.28,1);
+}
+.cov::after{content:'';position:absolute;inset:clamp(8px,1.8vw,12px);border:2px solid rgba(240,217,160,.5);border-radius:6px;
+  box-shadow:inset 0 0 0 5px rgba(0,0,0,.3), inset 0 6px 22px rgba(0,0,0,.35)}
+.cov.l{left:0;transform-origin:left center;border-radius:10px 2px 2px 10px}
+.cov.r{right:0;transform-origin:right center;border-radius:2px 10px 10px 2px}
+.cov.r::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.55),transparent)}
+.cmed{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;color:rgba(230,194,122,.55)}
+.cov.l .cmed{right:16px}
+.cov.r .cmed{left:16px}
+.clasp{position:absolute;left:-8px;top:50%;transform:translateY(-50%);width:15px;height:36px;border-radius:3px;z-index:7;
+  background:linear-gradient(180deg,#f0d9a0,#b98a3c 60%,#7e5622);box-shadow:0 2px 6px rgba(0,0,0,.6);transition:opacity .4s}
+.clasp::after{content:'';position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;
+  border:2.5px solid #b98a3c}
+.book.open .cov.l{transform:rotateY(-86deg)}
+.book.open .cov.r{transform:rotateY(86deg)}
+.book.open .clasp{opacity:0}
+.cue{position:absolute;bottom:1.6rem;left:50%;transform:translateX(-50%);opacity:0;
+  font-family:var(--disp);font-size:.68rem;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+#reveal.lit .cue{animation:cueIn 1.4s ease 3.8s forwards}
+@keyframes cueIn{to{opacity:.85}}
+.cue .arr{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* ============ HISTORY ============ */
+.wide-photo{margin:0 0 2.6rem}
+.photo{background:#15100a;border:1px solid var(--line);padding:10px;border-radius:10px;position:relative}
+.imgbtn{display:block;width:100%;padding:0;border:0;background:none;overflow:hidden;border-radius:6px;cursor:zoom-in}
+.imgbtn img{display:block;width:100%;object-fit:cover;filter:sepia(.16) saturate(.92) contrast(.98);transition:transform .6s ease,filter .6s ease}
+.photo:hover .imgbtn img{transform:scale(1.035);filter:sepia(.05) saturate(1) contrast(1)}
+.wide-photo .imgbtn img{aspect-ratio:21/9;min-height:200px}
+figcaption{font-size:.85rem;font-style:italic;color:var(--cream-dim);padding-top:.65rem;display:flex;
+  justify-content:space-between;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+figcaption a{color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
+figcaption a svg{width:12px;height:12px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;margin-top:1.2rem}
+.gallery .imgbtn img{aspect-ratio:4/3}
+.photo-note{margin-top:1.6rem;border-left:2px solid var(--gold);padding:.4rem 1.1rem;font-style:italic;
+  color:var(--cream-dim);max-width:70ch;font-size:.95rem}
+h3.subhead{font-family:var(--disp);letter-spacing:.14em;color:var(--gold-2);font-size:clamp(1.05rem,3vw,1.4rem);
+  margin:3rem 0 .4rem;text-align:center;text-transform:uppercase}
+.fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.15rem;margin-top:1.6rem}
+.fact{position:relative;padding:1.5rem 1.4rem 1.4rem;background:linear-gradient(180deg,#1d1409,#170f08);
+  border:1px solid var(--line);border-radius:10px}
+.fact::before,.fact::after{content:'';position:absolute;width:20px;height:20px;border:2px solid rgba(211,164,78,.5)}
+.fact::before{top:7px;left:7px;border-right:none;border-bottom:none;border-radius:4px 0 0 0}
+.fact::after{bottom:7px;right:7px;border-left:none;border-top:none;border-radius:0 0 4px 0}
+.fact .num{font-family:var(--disp);font-style:normal;display:inline-grid;place-items:center;width:32px;height:32px;
+  border:1px solid var(--gold);border-radius:50%;color:var(--gold-2);font-size:.8rem;margin-bottom:.7rem}
+.fact h4{font-family:var(--disp);letter-spacing:.08em;color:var(--gold-2);font-size:1.02rem;margin-bottom:.45rem}
+.fact p{color:var(--cream-dim);font-size:.96rem;line-height:1.7}
+.loc{margin-top:3rem;display:grid;grid-template-columns:1fr;gap:1.4rem;
+  background:linear-gradient(180deg,#1d1409,#170f08);border:1px solid var(--line);border-radius:14px;padding:clamp(1.3rem,4vw,2.2rem)}
+.loc-t{font-family:var(--disp);letter-spacing:.14em;color:var(--gold-2);font-size:1.2rem;margin-bottom:.6rem;text-transform:uppercase}
+.addr{display:flex;gap:.7rem;align-items:flex-start;color:var(--cream);font-size:1.05rem;line-height:1.6}
+.addr svg{width:20px;height:20px;flex:none;color:var(--gold);margin-top:.2rem}
+.chip{display:inline-block;margin:.9rem 0 1.2rem;padding:.3em 1em;border:1px solid var(--line);border-radius:999px;
+  font-size:.8rem;letter-spacing:.06em;color:var(--gold-2)}
+.loc .btn{margin-bottom:.6rem;margin-right:.8rem}
+.loc .tiny{font-size:.85rem;font-style:italic;color:var(--cream-dim)}
+.map-frame{border:1px solid var(--line);border-radius:12px;padding:8px;background:#15100a}
+.map-frame iframe{display:block;width:100%;aspect-ratio:16/10;border:0;border-radius:8px;
+  filter:sepia(.3) saturate(.85) contrast(.95)}
+.btn{display:inline-block;font-family:var(--disp);letter-spacing:.16em;font-size:.92rem;padding:.95em 1.8em;
+  border-radius:6px;border:1px solid var(--gold);color:var(--gold-2);text-decoration:none;
+  background:linear-gradient(180deg, rgba(211,164,78,.12), rgba(211,164,78,.04));transition:.35s}
+.btn:hover{color:#1d1206;background:linear-gradient(180deg,#f2d79a,#caa25a);box-shadow:0 8px 24px rgba(211,164,78,.3)}
+
+/* ============ LETTER ============ */
+.paper{max-width:740px;margin:0 auto;position:relative;transform:rotate(-.4deg);
+  background:
+    radial-gradient(60% 50% at 18% 12%, rgba(160,120,60,.09), transparent 70%),
+    radial-gradient(50% 40% at 85% 88%, rgba(160,120,60,.1), transparent 70%),
+    var(--noise),
+    linear-gradient(180deg,#f6ecd6,#eee0bc);
+  background-blend-mode:normal,normal,multiply,normal;
+  color:#33260f;border-radius:4px;box-shadow:0 26px 70px rgba(0,0,0,.55);
+  padding:clamp(2.4rem,7vw,3.4rem) clamp(1.4rem,5vw,3.2rem);
+}
+.paper::before,.paper::after{content:'';position:absolute;width:0;height:0;border-style:solid}
+.paper::before{top:0;left:0;border-width:26px 26px 0 0;border-color:var(--burg) transparent transparent transparent;border-radius:3px 0 0 0}
+.paper::after{bottom:0;right:0;border-width:0 0 26px 26px;border-color:transparent transparent var(--burg) transparent;border-radius:0 0 3px 0}
+.seal{position:absolute;top:-24px;right:clamp(1rem,4vw,2.4rem);width:72px;height:72px;display:grid;place-items:center;
+  border-radius:47% 53% 51% 49% / 52% 48% 54% 46%;
+  background:radial-gradient(circle at 35% 30%,#8c2f39,#5f1622 62%,#40101a);
+  box-shadow:inset 0 2px 6px rgba(255,190,190,.25), inset 0 -7px 12px rgba(0,0,0,.4), 0 8px 18px rgba(0,0,0,.45);
+  color:#f2d79a;font-family:var(--disp);font-size:1.5rem;font-weight:700;
+  opacity:0;transform:scale(.5) rotate(-10deg)}
+.paper.in .seal{opacity:1;transform:scale(1) rotate(-3deg);transition:.6s cubic-bezier(.2,1.4,.4,1) 4.1s}
+.hand{font-family:var(--hand);font-size:clamp(1.35rem,3.6vw,1.75rem);line-height:1.6;color:#2f2210}
+.hand .line{opacity:0;transform:translateY(10px)}
+.paper.in .hand .line{opacity:1;transform:none;transition:.8s ease calc(var(--i)*.62s)}
+
+/* ============ WISHLIST ============ */
+.wishes{max-width:640px;margin:0 auto;display:grid;gap:.85rem;position:relative}
+.wish{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:10px;
+  background:linear-gradient(180deg,#1c130b,#160f08);cursor:pointer;transition:.3s;position:relative}
+.wish:hover{border-color:var(--gold);transform:translateY(-2px)}
+.wish input{position:absolute;opacity:0;pointer-events:none}
+.wish .box{width:30px;height:30px;flex:none;border:1.5px solid var(--gold);border-radius:6px;display:grid;place-items:center;
+  background:rgba(211,164,78,.06);color:var(--gold-2);transition:.3s}
+.wish .box svg{width:20px;height:20px}
+.wish .tick{stroke-dasharray:34;stroke-dashoffset:34;transition:stroke-dashoffset .35s ease .05s}
+.wish.checked .tick{stroke-dashoffset:0}
+.wish .txt{flex:1;font-size:1.08rem;font-weight:600;letter-spacing:.01em}
+.wish.checked .txt{color:var(--gold-2)}
+.wish .ur{font-family:var(--urdu);color:rgba(211,164,78,.75);font-size:.92rem;direction:rtl;white-space:nowrap}
+.wish.checked{border-color:var(--gold);background:linear-gradient(180deg,#241708,#1b1207);
+  box-shadow:0 8px 22px rgba(211,164,78,.12)}
+.prog{max-width:640px;margin:1.8rem auto 0;text-align:center}
+.bar{height:4px;border-radius:4px;background:rgba(211,164,78,.15);overflow:hidden}
+.fill{height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#a97c2a,#f2d79a);transition:width .5s ease}
+#wishCount{display:block;margin-top:.7rem;font-family:var(--disp);font-size:.72rem;letter-spacing:.28em;color:var(--gold);
+  text-transform:uppercase}
+#wishDone{max-width:640px;margin:1.4rem auto 0;text-align:center;font-family:var(--disp);letter-spacing:.1em;
+  color:var(--gold-2);font-size:1.05rem;opacity:0;transform:translateY(10px);transition:.8s ease}
+#wishDone.show{opacity:1;transform:none}
+.spark{position:absolute;left:50%;top:40%;width:6px;height:6px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#ffeec2,#d3a44e 70%);
+  animation:spark 1s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
+
+/* ============ VISIT ============ */
+#visit .head{margin-bottom:1.6rem}
+.cta-row{text-align:center}
+.btn-hero{position:relative;display:inline-block;overflow:hidden;text-decoration:none;
+  font-family:var(--disp);font-weight:700;letter-spacing:.2em;font-size:clamp(.95rem,2.8vw,1.2rem);
+  color:#1c1206;padding:1.25em 2.6em;border-radius:10px;
+  background:linear-gradient(180deg,#f2d79a,#d3a44e 55%,#a97c2a);
+  box-shadow:0 14px 40px rgba(211,164,78,.28), inset 0 1px 0 #ffe9b8, inset 0 -2px 0 rgba(0,0,0,.25);
+  transition:.35s}
+.btn-hero:hover{transform:translateY(-3px);box-shadow:0 20px 52px rgba(211,164,78,.4), inset 0 1px 0 #ffe9b8}
+.btn-hero::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:40%;
+  background:linear-gradient(100deg,transparent,rgba(255,248,224,.65),transparent);transform:skewX(-18deg);transition:left .8s ease}
+.btn-hero:hover::after{left:140%}
+.cta-note{margin-top:1.1rem;font-size:.9rem;font-style:italic;color:var(--cream-dim)}
+
+/* ============ FINAL LETTER ============ */
+.oldpaper{max-width:760px;margin:0 auto;position:relative;
+  background:
+    radial-gradient(55% 45% at 12% 90%, rgba(140,100,50,.14), transparent 70%),
+    radial-gradient(45% 40% at 90% 10%, rgba(140,100,50,.12), transparent 70%),
+    var(--noise),
+    linear-gradient(180deg,#f3e7cb,#e9d7ae);
+  background-blend-mode:normal,normal,multiply,normal;
+  color:#2e2213;border-radius:6px;box-shadow:0 28px 70px rgba(0,0,0,.55);
+  padding:clamp(2.4rem,7vw,3.6rem) clamp(1.5rem,5vw,3.4rem);
+  font-family:var(--type);font-size:clamp(.98rem,2.6vw,1.16rem);line-height:2;white-space:pre-line}
+.paper-date{position:absolute;top:16px;right:20px;font-family:var(--hand);font-size:1.15rem;color:#6b5327;
+  transform:rotate(2deg);opacity:0;transition:opacity 1s ease .4s}
+.oldpaper.in .paper-date{opacity:.9}
+.caret{display:inline-block;width:2px;height:1.05em;background:#2e2213;vertical-align:-.18em;margin-left:2px;
+  animation:blink 1s steps(1) infinite}
+.caret.fade{opacity:0;transition:opacity 1.2s ease 1.6s}
+@keyframes blink{50%{opacity:0}}
+.sig-block{opacity:0;transform:translateY(12px);transition:1s ease .3s;margin-top:2.4rem;text-align:right}
+.oldpaper.signed .sig-block{opacity:1;transform:none}
+.made{font-family:var(--serif);font-style:italic;font-size:1.12rem;color:#4a3a20}
+.sig{font-family:var(--sig);font-size:2.3rem;color:var(--burg-2);margin-top:.3rem;line-height:1.2}
+.noscript-text{display:none;white-space:pre-line}
+
+/* ============ FOOTER ============ */
+footer{padding:3rem 1.4rem 3.6rem;text-align:center;border-top:1px solid rgba(211,164,78,.18)}
+footer .orn{width:min(240px,60vw);height:18px;color:rgba(211,164,78,.6);margin-bottom:1.2rem}
+footer .f-line{font-family:var(--disp);letter-spacing:.2em;font-size:.8rem;color:var(--gold-2);text-transform:uppercase}
+footer .credits{margin-top:1.3rem;font-size:.8rem;color:rgba(241,230,207,.5);font-style:italic;line-height:2;max-width:72ch;margin-inline:auto}
+footer .credits a{color:rgba(211,164,78,.85);text-decoration:none;border-bottom:1px dotted rgba(211,164,78,.4)}
+
+/* ============ LIGHTBOX ============ */
+#lightbox{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:3vh 4vw;
+  background:rgba(8,5,3,.92);opacity:0;pointer-events:none;transition:opacity .3s}
+#lightbox.show{opacity:1;pointer-events:auto}
+#lightbox figure{max-width:min(920px,94vw)}
+#lightbox img{display:block;width:100%;max-height:74vh;object-fit:contain;border:1px solid var(--line);background:#000;border-radius:6px}
+#lightbox figcaption{color:var(--cream-dim);max-width:none}
+#lbClose{position:fixed;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);
+  background:rgba(20,13,7,.85);color:var(--gold-2);font-size:1.4rem;line-height:1;transition:.3s}
+#lbClose:hover{background:var(--gold);color:#1d1206}
+
+/* ============ broken-image fallback ============ */
+.photo.broken{min-height:210px;display:grid;place-items:center;text-align:center;font-style:italic;
+  color:var(--cream-dim);font-size:.92rem;padding:1.4rem;
+  background:repeating-linear-gradient(45deg,#191007 0 12px,#14100a 12px 24px);border:1px dashed var(--line)}
+.photo.broken::after{content:'Photograph unavailable right now — but the streets are real, and they are waiting for you. ❦';max-width:34ch}
+.photo.broken .imgbtn{display:none}
+
+/* ============ responsive ============ */
+@media (min-width:720px){
+  .lantern.l1{left:9%}
+  .lantern.l2{right:9%}
+  .loc{grid-template-columns:1.05fr .95fr;align-items:center}
+}
+@media (max-height:660px){
+  .doorway{height:min(46vh,420px)}
+  .intro-copy{gap:.45rem}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.2s !important}
+  [data-reveal]{opacity:1;transform:none;transition:none}
+  .book.open .gilt span,.paper.in .hand .line{transition-delay:0s}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- reusable symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="orn" viewBox="0 0 260 20">
+    <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+      <path d="M4 10h84"/><path d="M172 10h84"/>
+      <path d="M88 10c10-8 22-8 32-1"/>
+      <path d="M172 10c-10-8-22-8-32-1"/>
+      <path d="M130 2.5 137.5 10 130 17.5 122.5 10Z"/>
+    </g>
+    <circle cx="113" cy="10" r="1.6" fill="currentColor"/>
+    <circle cx="147" cy="10" r="1.6" fill="currentColor"/>
+  </symbol>
+  <symbol id="lantern" viewBox="0 0 60 112">
+    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <path d="M30 2v10"/><circle cx="30" cy="15" r="2.6"/>
+      <path d="M22 24h16l-3.5-7h-9z"/>
+      <rect x="15" y="24" width="30" height="46" rx="7"/>
+      <path d="M22 24v46M38 24v46M15 47h30"/>
+      <path d="M22 70h16l3 8H19z"/><path d="M15 82h30"/>
+      <circle cx="30" cy="90" r="2.4"/><path d="M30 92v7"/>
+    </g>
+    <ellipse cx="30" cy="47" rx="7.5" ry="12" fill="rgba(255,208,120,.55)"/>
+    <circle cx="30" cy="47" r="3" fill="#ffdf9e"/>
+  </symbol>
+  <symbol id="pin" viewBox="0 0 24 24">
+    <path d="M12 2C7.6 2 4 5.6 4 10c0 5.4 8 12 8 12s8-6.6 8-12c0-4.4-3.6-8-8-8z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="12" cy="10" r="2.6" fill="currentColor"/>
+  </symbol>
+  <symbol id="ext" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M14 5h5v5M19 5l-8 8"/>
+      <path d="M9 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-3"/>
+    </g>
+  </symbol>
+  <symbol id="medal" viewBox="0 0 40 40">
+    <g fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M20 4 36 20 20 36 4 20Z"/>
+      <path d="M20 11 29 20 20 29 11 20Z"/>
+      <path d="M20 4v-4M20 36v4M4 20H0M36 20h4" stroke-linecap="round"/>
+    </g>
+  </symbol>
+</svg>
+
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<button id="audioBtn" type="button" aria-pressed="false" aria-label="Unmute ambient music" title="Ambient music">
+  <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 10v4h4l5 4V6L8 10H4z" fill="currentColor"/>
+    <path d="M16.5 9.5a3.5 3.5 0 0 1 0 5M18.8 7.2a7 7 0 0 1 0 9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M3 3l18 18" stroke="var(--burg-2)" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>
+  <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 10v4h4l5 4V6L8 10H4z" fill="currentColor"/>
+    <path d="M16.5 9.5a3.5 3.5 0 0 1 0 5M18.8 7.2a7 7 0 0 1 0 9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </svg>
+</button>
+<div id="audioHint" aria-hidden="true">tap for ambience ♪</div>
+
+<!-- ================= THE CINEMATIC DOOR ================= -->
+<section id="doorScene" aria-label="Opening — an old haveli door of Lahore">
+  <div class="lantern l1" aria-hidden="true"><i class="cord"></i><div class="glow"></div><svg><use href="#lantern"/></svg></div>
+  <div class="lantern l2" aria-hidden="true"><i class="cord"></i><div class="glow"></div><svg><use href="#lantern"/></svg></div>
+
+  <div class="door-stage">
+    <div class="arch"><span lang="ur" dir="rtl">عثمان کی بیٹھک</span></div>
+    <div class="doorway">
+      <div class="door-inner">
+        <div class="door-light" aria-hidden="true"></div>
+        <svg class="glimpse" viewBox="0 0 320 210" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <g fill="none" stroke="rgba(28,14,4,.85)" stroke-width="6" stroke-linecap="round">
+            <path d="M30 210 V96 A130 92 0 0 1 290 96 V210"/>
+            <path d="M118 160 H206"/><path d="M124 160 V196 M200 160 V196"/><path d="M124 172 H200"/>
+            <path d="M160 46 V70"/>
+          </g>
+          <path d="M148 70 h24 l-4 18 h-16 z" fill="none" stroke="rgba(28,14,4,.85)" stroke-width="4"/>
+        </svg>
+        <div class="leaf left">
+          <div class="face f-front">
+            <span class="studs" aria-hidden="true"></span>
+            <svg class="medal" aria-hidden="true"><use href="#medal"/></svg>
+            <span class="ring" aria-hidden="true"></span>
+          </div>
+          <div class="face f-back"></div>
+        </div>
+        <div class="leaf right">
+          <div class="face f-front">
+            <span class="studs" aria-hidden="true"></span>
+            <svg class="medal" aria-hidden="true"><use href="#medal"/></svg>
+            <span class="ring" aria-hidden="true"></span>
+          </div>
+          <div class="face f-back"></div>
+        </div>
+      </div>
+      <div class="threshold" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="intro-copy">
+    <p class="l1">Some places are discovered through journeys...</p>
+    <p class="l2">And some are first discovered through the pages of a novel.</p>
+    <p class="l3">I heard someone wants to visit a particular place in Lahore...</p>
+    <button id="discover" type="button">Discover That Place ✨</button>
+    <span class="hint">♪ best with sound on — the little lantern at the top right</span>
+  </div>
+</section>
+
+<main id="story">
+
+  <!-- ================= THE REVEAL ================= -->
+  <section id="reveal" aria-label="The reveal">
+    <div class="book" id="book" aria-label="An old book opens to reveal the name">
+      <div class="page left">
+        <div class="p-in">
+          <span class="pg-kick">Found between the lines</span>
+          <h3>THE PLACE<br>YOU READ ABOUT</h3>
+          <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+          <p class="sub">…a name that stayed with you.</p>
+        </div>
+      </div>
+      <div class="page right">
+        <div class="p-in">
+          <span class="u-line" lang="ur" dir="rtl">عثمان کی بیٹھک</span>
+          <h2 class="gilt" aria-label="USMAN KI BETHAK">
+            <span style="--i:0">U</span><span style="--i:1">S</span><span style="--i:2">M</span><span style="--i:3">A</span><span style="--i:4">N</span><span style="--i:5">&nbsp;</span><span style="--i:6">K</span><span style="--i:7">I</span><span style="--i:8">&nbsp;</span><span style="--i:9">B</span><span style="--i:10">E</span><span style="--i:11">T</span><span style="--i:12">H</span><span style="--i:13">A</span><span style="--i:14">K</span>
+          </h2>
+          <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+          <p class="sub">A little piece of Lahore's history, waiting to be explored.</p>
+        </div>
+      </div>
+      <div class="cov l" aria-hidden="true"><svg class="cmed"><use href="#medal"/></svg></div>
+      <div class="cov r" aria-hidden="true"><svg class="cmed"><use href="#medal"/></svg><i class="clasp"></i></div>
+    </div>
+    <div class="cue" aria-hidden="true">scroll slowly <span class="arr">↓</span></div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><svg><use href="#orn"/></svg></div>
+
+  <!-- ================= THE HISTORICAL EXPERIENCE ================= -->
+  <section id="history">
+    <header class="head" data-reveal>
+      <span class="kicker">Chapter I · The Place</span>
+      <h2>The Historical Experience</h2>
+      <p class="lede">In the very heart of Lahore lies <strong>Androon Shehr</strong> — “the inner city” — a maze of bazaars,
+      havelis and shrines ringed by the old wall's thirteen gates. Down one of its oldest lanes, Gali Surjan Singh,
+      there is a little wooden bench that people have begun to travel for: <strong>Usman ki Bethak</strong>.</p>
+      <p class="urdu-accent" lang="ur" dir="rtl">لاہور — اندرون شہر</p>
+    </header>
+
+    <figure class="photo wide-photo" data-reveal
+      data-file="https://commons.wikimedia.org/wiki/File:Street_and_Markets_in_Walled_City_of_Lahore.jpg"
+      data-cap="A bazaar street of the Walled City — lanes like this wind through Androon Shehr toward Gali Surjan Singh.">
+      <button type="button" class="imgbtn" aria-label="Enlarge photograph: bazaar street of the Walled City">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Street_and_Markets_in_Walled_City_of_Lahore.jpg/1280px-Street_and_Markets_in_Walled_City_of_Lahore.jpg"
+          srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Street_and_Markets_in_Walled_City_of_Lahore.jpg/800px-Street_and_Markets_in_Walled_City_of_Lahore.jpg 800w,
+                  https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Street_and_Markets_in_Walled_City_of_Lahore.jpg/1280px-Street_and_Markets_in_Walled_City_of_Lahore.jpg 1280w"
+          sizes="(max-width:700px) 92vw, 1000px"
+          alt="Bazaar street in the Walled City of Lahore with shops, balconies and passers-by" loading="lazy">
+      </button>
+      <figcaption><span>A bazaar street of the Walled City — lanes like this wind through Androon Shehr toward Gali Surjan Singh.</span>
+        <a href="https://commons.wikimedia.org/wiki/File:Street_and_Markets_in_Walled_City_of_Lahore.jpg" target="_blank" rel="noopener">Wikimedia Commons <svg aria-hidden="true"><use href="#ext"/></svg></a></figcaption>
+    </figure>
+
+    <div class="fact-grid">
+      <article class="fact" data-reveal>
+        <i class="num" aria-hidden="true">I</i>
+        <h4>What a “bethak” is</h4>
+        <p>In the old city, a <em>bethak</em> (بیٹھک) is a traditional street-side sitting place — often a wooden bench by a haveli's
+        threshold — where neighbours gather for chai, conversation and stories.</p>
+      </article>
+      <article class="fact" data-reveal>
+        <i class="num" aria-hidden="true">II</i>
+        <h4>The bench itself</h4>
+        <p>Usman ki Bethak is a small wooden bench set outside a haveli in Gali Surjan Singh. No grand plaque marks it;
+        it is simply a spot where the neighbourhood slows down — which is precisely its charm.</p>
+      </article>
+      <article class="fact" data-reveal>
+        <i class="num" aria-hidden="true">III</i>
+        <h4>Gali Surjan Singh</h4>
+        <p>One of the old bazaar lanes of the Walled City, near Mochi Gate. It takes its name from the Surjan Singh Haveli
+        nearby — attributed to Sardar Surjan Singh, said to have served as a guardian of Mochi Gate in the Sikh era.</p>
+      </article>
+      <article class="fact" data-reveal>
+        <i class="num" aria-hidden="true">IV</i>
+        <h4>From screens to the street</h4>
+        <p>In 2025 the little bench found its way into Pakistan's living rooms through the drama serial <em>Noor Jahan</em>
+        (Geo TV) — and viewers began turning up in the lane to find the real bench for themselves.</p>
+      </article>
+      <article class="fact" data-reveal>
+        <i class="num" aria-hidden="true">V</i>
+        <h4>Flavours of the lane</h4>
+        <p>The street is loved for its <em>naan khatai</em> — traditional shortbread from old family bakeries — and for
+        workshops that still practise woodwork and bangle-making.</p>
+      </article>
+      <article class="fact" data-reveal>
+        <i class="num" aria-hidden="true">VI</i>
+        <h4>Heritage at the doorstep</h4>
+        <p>A short ride across the old city stand the Wazir Khan Mosque (1634–1641), famed for its faience tile-work, and the
+        17th-century Shahi Hammam — restored in 2013–15 and honoured with a UNESCO Asia-Pacific Award of Excellence in 2016.</p>
+      </article>
+    </div>
+
+    <h3 class="subhead" data-reveal>Through the old city's lens</h3>
+    <div class="gallery">
+      <figure class="photo" data-reveal
+        data-file="https://commons.wikimedia.org/wiki/File:Narrow_lane_of_walled_city_Lahore.jpg"
+        data-cap="Narrow lanes of the old city — the kind of street a bethak calls home.">
+        <button type="button" class="imgbtn" aria-label="Enlarge photograph: narrow lane of the Walled City">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Narrow_lane_of_walled_city_Lahore.jpg/800px-Narrow_lane_of_walled_city_Lahore.jpg"
+            srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Narrow_lane_of_walled_city_Lahore.jpg/800px-Narrow_lane_of_walled_city_Lahore.jpg 800w,
+                    https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Narrow_lane_of_walled_city_Lahore.jpg/1280px-Narrow_lane_of_walled_city_Lahore.jpg 1280w"
+            sizes="(max-width:700px) 92vw, 420px"
+            alt="A narrow lane winding between old houses in the Walled City of Lahore" loading="lazy">
+        </button>
+        <figcaption><span>Narrow lanes of the old city — the kind of street a bethak calls home.</span>
+          <a href="https://commons.wikimedia.org/wiki/File:Narrow_lane_of_walled_city_Lahore.jpg" target="_blank" rel="noopener">Commons <svg aria-hidden="true"><use href="#ext"/></svg></a></figcaption>
+      </figure>
+
+      <figure class="photo" data-reveal
+        data-file="https://commons.wikimedia.org/wiki/File:Tea_Stall_in_Lahore.jpg"
+        data-cap="Chai at a street-side stall — the everyday ritual a bethak exists for.">
+        <button type="button" class="imgbtn" aria-label="Enlarge photograph: tea stall in Lahore">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Tea_Stall_in_Lahore.jpg/800px-Tea_Stall_in_Lahore.jpg"
+            srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Tea_Stall_in_Lahore.jpg/800px-Tea_Stall_in_Lahore.jpg 800w,
+                    https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Tea_Stall_in_Lahore.jpg/1280px-Tea_Stall_in_Lahore.jpg 1280w"
+            sizes="(max-width:700px) 92vw, 420px"
+            alt="A small street-side tea stall in Lahore with kettles and glasses of chai" loading="lazy">
+        </button>
+        <figcaption><span>Chai at a street-side stall — the everyday ritual a bethak exists for.</span>
+          <a href="https://commons.wikimedia.org/wiki/File:Tea_Stall_in_Lahore.jpg" target="_blank" rel="noopener">Commons <svg aria-hidden="true"><use href="#ext"/></svg></a></figcaption>
+      </figure>
+
+      <figure class="photo" data-reveal
+        data-file="https://commons.wikimedia.org/wiki/File:Wazir_Khan_Mosque,_Lahore.jpg"
+        data-cap="Wazir Khan Mosque (1634–1641) — the Walled City's masterpiece of faience tile-work.">
+        <button type="button" class="imgbtn" aria-label="Enlarge photograph: Wazir Khan Mosque">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Wazir_Khan_Mosque%2C_Lahore.jpg/800px-Wazir_Khan_Mosque%2C_Lahore.jpg"
+            srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Wazir_Khan_Mosque%2C_Lahore.jpg/800px-Wazir_Khan_Mosque%2C_Lahore.jpg 800w,
+                    https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Wazir_Khan_Mosque%2C_Lahore.jpg/1280px-Wazir_Khan_Mosque%2C_Lahore.jpg 1280w"
+            sizes="(max-width:700px) 92vw, 420px"
+            alt="Facade of Wazir Khan Mosque in Lahore covered in colourful faience tile-work" loading="lazy">
+        </button>
+        <figcaption><span>Wazir Khan Mosque (1634–1641) — the Walled City's masterpiece of faience tile-work.</span>
+          <a href="https://commons.wikimedia.org/wiki/File:Wazir_Khan_Mosque,_Lahore.jpg" target="_blank" rel="noopener">Commons <svg aria-hidden="true"><use href="#ext"/></svg></a></figcaption>
+      </figure>
+
+      <figure class="photo" data-reveal
+        data-file="https://commons.wikimedia.org/wiki/File:Shahi_Hammam_(3),_Delhi_Gate,_Lahore.jpg"
+        data-cap="Shahi Hammam (1634–41), restored 2013–15 — honoured with a UNESCO Asia-Pacific Award of Excellence (2016).">
+        <button type="button" class="imgbtn" aria-label="Enlarge photograph: Shahi Hammam">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Shahi_Hammam_%283%29%2C_Delhi_Gate%2C_Lahore.jpg/800px-Shahi_Hammam_%283%29%2C_Delhi_Gate%2C_Lahore.jpg"
+            srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Shahi_Hammam_%283%29%2C_Delhi_Gate%2C_Lahore.jpg/800px-Shahi_Hammam_%283%29%2C_Delhi_Gate%2C_Lahore.jpg 800w,
+                    https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Shahi_Hammam_%283%29%2C_Delhi_Gate%2C_Lahore.jpg/1280px-Shahi_Hammam_%283%29%2C_Delhi_Gate%2C_Lahore.jpg 1280w"
+            sizes="(max-width:700px) 92vw, 420px"
+            alt="Restored interior hall of Shahi Hammam, a Mughal-era bathhouse at Delhi Gate, Lahore" loading="lazy">
+        </button>
+        <figcaption><span>Shahi Hammam (1634–41), restored 2013–15 — a UNESCO Asia-Pacific Award honoree (2016).</span>
+          <a href="https://commons.wikimedia.org/wiki/File:Shahi_Hammam_(3),_Delhi_Gate,_Lahore.jpg" target="_blank" rel="noopener">Commons <svg aria-hidden="true"><use href="#ext"/></svg></a></figcaption>
+      </figure>
+
+      <figure class="photo" data-reveal
+        data-file="https://commons.wikimedia.org/wiki/File:Balconies_of_Walled_City_Lahore.jpg"
+        data-cap="Wooden balconies over the old streets — the skyline of Androon Shehr.">
+        <button type="button" class="imgbtn" aria-label="Enlarge photograph: balconies of the Walled City">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Balconies_of_Walled_City_Lahore.jpg/800px-Balconies_of_Walled_City_Lahore.jpg"
+            srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Balconies_of_Walled_City_Lahore.jpg/800px-Balconies_of_Walled_City_Lahore.jpg 800w,
+                    https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Balconies_of_Walled_City_Lahore.jpg/1280px-Balconies_of_Walled_City_Lahore.jpg 1280w"
+            sizes="(max-width:700px) 92vw, 420px"
+            alt="Wooden balconies and jharokas of old houses in the Walled City of Lahore" loading="lazy">
+        </button>
+        <figcaption><span>Wooden balconies over the old streets — the skyline of Androon Shehr.</span>
+          <a href="https://commons.wikimedia.org/wiki/File:Balconies_of_Walled_City_Lahore.jpg" target="_blank" rel="noopener">Commons <svg aria-hidden="true"><use href="#ext"/></svg></a></figcaption>
+      </figure>
+
+      <figure class="photo" data-reveal
+        data-file="https://commons.wikimedia.org/wiki/File:Walled_City_Lahore.jpg"
+        data-cap="The Walled City of Lahore — the living, breathing old city that holds the little bench.">
+        <button type="button" class="imgbtn" aria-label="Enlarge photograph: the Walled City of Lahore">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Walled_City_Lahore.jpg/800px-Walled_City_Lahore.jpg"
+            srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Walled_City_Lahore.jpg/800px-Walled_City_Lahore.jpg 800w,
+                    https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Walled_City_Lahore.jpg/1280px-Walled_City_Lahore.jpg 1280w"
+            sizes="(max-width:700px) 92vw, 420px"
+            alt="Rooftops and streets of the Walled City of Lahore" loading="lazy">
+        </button>
+        <figcaption><span>The Walled City of Lahore — the living old city that holds the little bench.</span>
+          <a href="https://commons.wikimedia.org/wiki/File:Walled_City_Lahore.jpg" target="_blank" rel="noopener">Commons <svg aria-hidden="true"><use href="#ext"/></svg></a></figcaption>
+      </figure>
+    </div>
+
+    <p class="photo-note" data-reveal>A note on honesty: Usman ki Bethak is a modest street bench, and no verified photograph of it
+    rests in open archives — so rather than invent one, every picture here is a real, freely-licensed photograph of the streets and
+    monuments around it. The bench itself is best met in person.</p>
+
+    <div class="loc" data-reveal>
+      <div>
+        <h3 class="loc-t">Where to find it</h3>
+        <p class="addr"><svg aria-hidden="true"><use href="#pin"/></svg>
+          <span><strong>Gali Surjan Singh, Androon Shehr (Walled City),</strong><br>Lahore, Punjab, Pakistan — near Mochi Gate.</span></p>
+        <span class="chip">old city bazaars · havelis · chai</span><br>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Gali+Surjan+Singh,+Walled+City,+Lahore,+Punjab,+Pakistan" target="_blank" rel="noopener">Open directions in Google Maps <svg style="width:13px;height:13px;vertical-align:-2px" aria-hidden="true"><use href="#ext"/></svg></a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Gali+Surjan+Singh+Lahore" target="_blank" rel="noopener">View the lane</a>
+        <p class="tiny" style="margin-top:1rem">The bethak is a humble bench — locals will gladly point the way. Ask for
+        “Usman ki Bethak, Gali Surjan Singh”, near Mochi Gate.</p>
+      </div>
+      <div class="map-frame">
+        <iframe title="Map — Gali Surjan Singh, Walled City of Lahore"
+          src="https://www.google.com/maps?q=Gali%20Surjan%20Singh%2C%20Walled%20City%2C%20Lahore%2C%20Pakistan&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><svg><use href="#orn"/></svg></div>
+
+  <!-- ================= A LITTLE PERSONAL SURPRISE ================= -->
+  <section id="letter">
+    <header class="head" data-reveal>
+      <span class="kicker">Chapter II · A Little Personal Surprise</span>
+      <h2>A Letter, for You</h2>
+      <p class="lede">Some words don't need a monument — just paper.</p>
+    </header>
+    <div class="paper" data-reveal>
+      <i class="seal" aria-hidden="true">U</i>
+      <div class="hand">
+        <p class="line" style="--i:0">Apne ek novel mein Usman Ki Bethak ka naam parha tha aur apka Lahore jaane ka dil karne laga tha...</p>
+        <p class="line" style="--i:1">Pata nahi kyun, lekin apki woh chhoti si baat yaad reh gayi.</p>
+        <p class="line" style="--i:2">Toh socha kyun na apke liye ek chhota sa surprise banaya jaye.</p>
+        <p class="line" style="--i:3">Kabhi Lahore jaana hua toh is jagah ko zaroor dekhiye ga. Shayad kisi novel ke safhon par parha hua naam, haqeeqat mein dekhna ek alag hi khoobsurat experience ho.</p>
+        <p class="line" style="--i:4">Allah kare apki yeh khwahish jald poori ho. Aur jab ap wahan jayein toh bohat si khoobsurat yaadein banayein.</p>
+        <p class="line" style="--i:5">This little website is just a reminder that even small things you share can be worth remembering.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><svg><use href="#orn"/></svg></div>
+
+  <!-- ================= THE WISHLIST ================= -->
+  <section id="wishlist">
+    <header class="head" data-reveal>
+      <span class="kicker">Chapter III · Your Lahore Wishlist</span>
+      <h2>Dreams, Tick by Tick</h2>
+      <p class="lede">Tap whatever calls to you — your list will keep itself, right here on this page.</p>
+    </header>
+
+    <div class="wishes" data-reveal>
+      <label class="wish"><input type="checkbox" id="w1">
+        <span class="box"><svg viewBox="0 0 30 30" aria-hidden="true"><path class="tick" d="M7 16 L13 22 L24 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="txt">Visit Usman Ki Bethak</span><span class="ur" lang="ur" dir="rtl">عثمان کی بیٹھک</span></label>
+      <label class="wish"><input type="checkbox" id="w2">
+        <span class="box"><svg viewBox="0 0 30 30" aria-hidden="true"><path class="tick" d="M7 16 L13 22 L24 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="txt">Explore the streets of Old Lahore</span><span class="ur" lang="ur" dir="rtl">اندرون شہر</span></label>
+      <label class="wish"><input type="checkbox" id="w3">
+        <span class="box"><svg viewBox="0 0 30 30" aria-hidden="true"><path class="tick" d="M7 16 L13 22 L24 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="txt">Take aesthetic photographs</span><span class="ur" lang="ur" dir="rtl">خوبصورت تصویریں</span></label>
+      <label class="wish"><input type="checkbox" id="w4">
+        <span class="box"><svg viewBox="0 0 30 30" aria-hidden="true"><path class="tick" d="M7 16 L13 22 L24 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="txt">Explore Lahore's historical architecture</span><span class="ur" lang="ur" dir="rtl">تاریخی عمارتیں</span></label>
+      <label class="wish"><input type="checkbox" id="w5">
+        <span class="box"><svg viewBox="0 0 30 30" aria-hidden="true"><path class="tick" d="M7 16 L13 22 L24 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="txt">Try traditional Lahori food</span><span class="ur" lang="ur" dir="rtl">لہوری کھانا</span></label>
+      <label class="wish"><input type="checkbox" id="w6">
+        <span class="box"><svg viewBox="0 0 30 30" aria-hidden="true"><path class="tick" d="M7 16 L13 22 L24 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="txt">Make beautiful memories</span><span class="ur" lang="ur" dir="rtl">خوبصورت یادیں</span></label>
+    </div>
+
+    <div class="prog" data-reveal>
+      <div class="bar"><div class="fill" id="wishFill"></div></div>
+      <span id="wishCount">0 of 6 dreams chosen</span>
+    </div>
+    <p id="wishDone">Your Lahore day is ready ✨ — may it be worth every page.</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><svg><use href="#orn"/></svg></div>
+
+  <!-- ================= GOOGLE MAPS EXPERIENCE ================= -->
+  <section id="visit">
+    <header class="head" data-reveal>
+      <span class="kicker">Chapter IV · The Visit</span>
+      <h2>The Streets Are Waiting</h2>
+      <p class="lede">The pin is dropped. When the day comes, this button does the rest.</p>
+    </header>
+    <div class="cta-row" data-reveal>
+      <a class="btn-hero" href="https://www.google.com/maps/dir/?api=1&destination=Gali+Surjan+Singh,+Walled+City,+Lahore,+Punjab,+Pakistan" target="_blank" rel="noopener">TAKE ME TO USMAN KI BETHAK</a>
+      <p class="cta-note">Opens Google Maps directions to Gali Surjan Singh — the lane of the bethak, near Mochi Gate, Lahore.</p>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><svg><use href="#orn"/></svg></div>
+
+  <!-- ================= FINAL SURPRISE ================= -->
+  <section id="final">
+    <header class="head" data-reveal>
+      <span class="kicker">Chapter V · One Last Page</span>
+      <h2>Until Then</h2>
+    </header>
+    <div class="oldpaper" id="oldpaper" data-reveal>
+      <span class="paper-date" aria-hidden="true">Lahore, in spirit</span><span id="typed"></span><span class="caret" id="caret" aria-hidden="true"></span>
+      <p class="noscript-text">Somewhere between the pages of your novel and the streets of Lahore, there's a little place you wish to see.
+
+I hope one day you get to visit it.
+
+Until then, here's a little piece of that dream, made just for you. 🌷</p>
+      <div class="sig-block">
+        <p class="made">Made with care, just because I remembered.</p>
+        <p class="sig">— Usman</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+    <p class="f-line">Usman ki Bethak · Gali Surjan Singh · Lahore</p>
+    <p class="credits">
+      Photographs via Wikimedia Commons (free licences) — each picture links to its source file. Facts drawn from:
+      <a href="https://en.wikipedia.org/wiki/Gali_Surjan_Singh" target="_blank" rel="noopener">Gali Surjan Singh</a> ·
+      <a href="https://en.wikipedia.org/wiki/Wazir_Khan_Mosque" target="_blank" rel="noopener">Wazir Khan Mosque</a> ·
+      <a href="https://en.wikipedia.org/wiki/Shahi_Hammam" target="_blank" rel="noopener">Shahi Hammam</a> ·
+      <a href="https://en.wikipedia.org/wiki/Noor_Jahan_(TV_series)" target="_blank" rel="noopener">Noor Jahan (2025)</a> ·
+      <a href="https://www.geo.tv/" target="_blank" rel="noopener">Geo News feature on Usman ki Bethak</a> ·
+      Walled City of Lahore Authority.
+      No trackers, no cookies — just a page that remembers a little thing you said.
+    </p>
+  </footer>
+</main>
+
+<!-- lightbox -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer">
+  <button id="lbClose" type="button" aria-label="Close photograph">×</button>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption><span id="lbCap"></span>
+      <a id="lbLink" href="#" target="_blank" rel="noopener">source file <svg style="width:12px;height:12px" aria-hidden="true"><use href="#ext"/></svg></a></figcaption>
+  </figure>
+</div>
+
+<noscript>
+  <style>
+    #doorScene{display:none}
+    #audioBtn,#audioHint{display:none}
+    body.locked{overflow:auto}
+    [data-reveal]{opacity:1;transform:none}
+    .book .p-in,.book .gilt span,.book .sub{opacity:1 !important;transform:none !important}
+    .paper .hand .line,.paper .seal{opacity:1 !important;transform:none !important}
+    .oldpaper .caret{display:none}
+    .oldpaper .noscript-text{display:block}
+    .oldpaper .sig-block{opacity:1;transform:none}
+    .wish input{position:static;opacity:1;width:18px;height:18px;pointer-events:auto}
+    .wish .box{display:none}
+    .fill{width:50%}
+  </style>
+</noscript>
+
+<script>
+(function(){
+'use strict';
+const $=(s,c)=> (c||document).querySelector(s);
+const $$=(s,c)=> Array.prototype.slice.call((c||document).querySelectorAll(s));
+const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= dust particles ================= */
+const cv=$('#dust'), cx=cv.getContext('2d');
+let W=0,H=0,parts=[],rafId=null;
+function sizeCanvas(){
+  const DPR=Math.min(window.devicePixelRatio||1,2);
+  W=innerWidth; H=innerHeight;
+  cv.width=W*DPR; cv.height=H*DPR;
+  cv.style.width=W+'px'; cv.style.height=H+'px';
+  cx.setTransform(DPR,0,0,DPR,0,0);
+  const n=Math.max(18,Math.min(80,Math.round(W*H/24000)));
+  parts=[];
+  for(let i=0;i<n;i++){
+    parts.push({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.7,
+      vy:-(4+Math.random()*12)/60,vx:(Math.random()-.5)*10/60,
+      ph:Math.random()*6.283,a:.16+Math.random()*.38,hue:36+Math.random()*14});
+  }
+  if(RM) drawDust(0,true);
+}
+function drawDust(t,still){
+  cx.clearRect(0,0,W,H);
+  for(let i=0;i<parts.length;i++){
+    const p=parts[i];
+    if(!still){
+      p.y+=p.vy; p.x+=p.vx+Math.sin(t/1400+p.ph)*.12;
+      if(p.y<-8){p.y=H+8;p.x=Math.random()*W}
+      if(p.x<-8)p.x=W+8; if(p.x>W+8)p.x=-8;
+    }
+    cx.globalAlpha=p.a*(.55+.45*Math.sin(t/900+p.ph));
+    cx.fillStyle='hsla('+p.hue+',72%,74%,.9)';
+    cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.283); cx.fill();
+  }
+  cx.globalAlpha=1;
+}
+function loop(t){ drawDust(t,false); rafId=requestAnimationFrame(loop); }
+sizeCanvas();
+addEventListener('resize',sizeCanvas);
+if(!RM) rafId=requestAnimationFrame(loop);
+document.addEventListener('visibilitychange',()=>{
+  if(RM) return;
+  if(document.hidden){ if(rafId){cancelAnimationFrame(rafId);rafId=null;} }
+  else if(!rafId){ rafId=requestAnimationFrame(loop); }
+});
+
+/* ================= generative ambient score (Web Audio — no files, no APIs) ================= */
+let AC=null,master=null,dry=null,conv=null,isOn=false,lastIdx=2;
+const SCALE=[220,261.63,293.66,329.63,392,440,523.25]; /* gentle pentatonic wander */
+function buildAudio(){
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx) return;
+  AC=new Ctx();
+  master=AC.createGain(); master.gain.value=0; master.connect(AC.destination);
+  /* soft generated reverb */
+  conv=AC.createConvolver();
+  const len=Math.floor(AC.sampleRate*2.4), ir=AC.createBuffer(2,len,AC.sampleRate);
+  for(let c=0;c<2;c++){ const d=ir.getChannelData(c);
+    for(let i=0;i<len;i++){ d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.7); } }
+  conv.buffer=ir;
+  const wet=AC.createGain(); wet.gain.value=.5; conv.connect(wet); wet.connect(master);
+  dry=AC.createGain(); dry.gain.value=.85; dry.connect(master);
+  /* warm drone — a quiet tanpura-like hum */
+  const df=AC.createBiquadFilter(); df.type='lowpass'; df.frequency.value=330;
+  const dg=AC.createGain(); dg.gain.value=.055;
+  df.connect(dg); dg.connect(dry); dg.connect(conv);
+  [[110,1],[164.81,.7],[220.5,.42]].forEach(pair=>{
+    const o=AC.createOscillator(); o.type='sine'; o.frequency.value=pair[0];
+    const og=AC.createGain(); og.gain.value=pair[1];
+    o.connect(og); og.connect(df); o.start();
+  });
+  const lfo=AC.createOscillator(); lfo.frequency.value=.06;
+  const lg=AC.createGain(); lg.gain.value=.02;
+  lfo.connect(lg); lg.connect(dg.gain); lfo.start();
+  setInterval(scheduleNote,620);
+  setInterval(scheduleChime,13000);
+}
+function scheduleNote(){
+  if(!AC||AC.state!=='running'||!isOn) return;
+  if(Math.random()>.42) return;
+  lastIdx=Math.max(0,Math.min(SCALE.length-1,lastIdx+((Math.random()*3|0)-1)));
+  const f=SCALE[lastIdx]*(Math.random()<.14?2:1), t=AC.currentTime;
+  const o=AC.createOscillator(); o.type='triangle'; o.frequency.value=f;
+  const g=AC.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(.055,t+.025);
+  g.gain.exponentialRampToValueAtTime(.0001,t+2.9);
+  let out=g;
+  if(AC.createStereoPanner){ const p=AC.createStereoPanner(); p.pan.value=Math.random()*1.2-.6; g.connect(p); out=p; }
+  o.connect(g); out.connect(dry); out.connect(conv);
+  o.start(t); o.stop(t+3);
+}
+function scheduleChime(){
+  if(!AC||AC.state!=='running'||!isOn) return;
+  if(Math.random()<.5) return;
+  const t=AC.currentTime;
+  [[1174.66,.02],[880,.014]].forEach(pair=>{
+    const o=AC.createOscillator(); o.type='sine'; o.frequency.value=pair[0];
+    const g=AC.createGain();
+    g.gain.setValueAtTime(pair[1],t);
+    g.gain.exponentialRampToValueAtTime(.0001,t+3.5);
+    o.connect(g); g.connect(dry); g.connect(conv);
+    o.start(t); o.stop(t+3.6);
+  });
+}
+function setOn(v){
+  isOn=v;
+  const b=$('#audioBtn');
+  b.classList.toggle('on',v);
+  b.setAttribute('aria-pressed',String(v));
+  b.setAttribute('aria-label',v?'Mute ambient music':'Unmute ambient music');
+  const h=$('#audioHint'); if(h) h.classList.add('off');
+  if(v){
+    if(!AC) buildAudio();
+    if(!AC) return;
+    if(AC.resume) AC.resume();
+    const t=AC.currentTime;
+    master.gain.cancelScheduledValues(t);
+    master.gain.setTargetAtTime(.55,t+.05,.9);
+  } else if(AC){
+    const t=AC.currentTime;
+    master.gain.cancelScheduledValues(t);
+    master.gain.setTargetAtTime(0,t,.25);
+    setTimeout(()=>{ if(!isOn&&AC&&AC.suspend) AC.suspend(); },900);
+  }
+}
+ $('#audioBtn').addEventListener('click',()=>setOn(!isOn));
+document.addEventListener('visibilitychange',()=>{
+  if(!AC) return;
+  if(document.hidden){ if(isOn&&AC.suspend) AC.suspend(); }
+  else if(isOn&&AC.resume){ AC.resume(); }
+});
+
+/* ================= the door ================= */
+const scene=$('#doorScene'), bodyEl=document.body;
+let opened=false;
+function openDoor(){
+  if(opened) return;
+  opened=true;
+  try{ sessionStorage.setItem('ukb-opened','1'); }catch(e){}
+  scene.classList.add('open');
+  setOn(true); /* started inside the user gesture, as browsers require */
+  setTimeout(()=>{ scene.classList.add('away'); bodyEl.classList.remove('locked'); },1700);
+  setTimeout(()=>{ const r=$('#reveal'); if(r) r.scrollIntoView({behavior:RM?'auto':'smooth'}); },2050);
+  setTimeout(()=>{ if(scene.parentNode) scene.parentNode.removeChild(scene); },3000);
+}
+ $('#discover').addEventListener('click',openDoor);
+addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&bodyEl.classList.contains('locked')&&!opened){ e.preventDefault(); openDoor(); }
+});
+try{ if(sessionStorage.getItem('ukb-opened')==='1'){ scene.parentNode.removeChild(scene); bodyEl.classList.remove('locked'); opened=true; } }catch(e){}
+
+/* ================= scroll reveals ================= */
+const ro=new IntersectionObserver(es=>{
+  es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); ro.unobserve(en.target); } });
+},{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+$$('[data-reveal]').forEach(el=>ro.observe(el));
+
+/* book opens when it comes into view */
+const book=$('#book'), revealSec=$('#reveal');
+if(book){
+  const bo=new IntersectionObserver(es=>{
+    es.forEach(en=>{
+      if(en.isIntersecting){ book.classList.add('open'); if(revealSec) revealSec.classList.add('lit'); bo.disconnect(); }
+    });
+  },{threshold:.35});
+  bo.observe(book);
+}
+
+/* ================= the typewriter letter ================= */
+const FINAL_TEXT="Somewhere between the pages of your novel and the streets of Lahore, there's a little place you wish to see.\n\nI hope one day you get to visit it.\n\nUntil then, here's a little piece of that dream, made just for you. 🌷";
+const oldpaper=$('#oldpaper'), typed=$('#typed'), caret=$('#caret');
+let typedStarted=false;
+function typeLetter(){
+  if(typedStarted) return;
+  typedStarted=true;
+  if(RM){ typed.textContent=FINAL_TEXT; oldpaper.classList.add('signed'); caret.classList.add('fade'); return; }
+  let i=0;
+  (function step(){
+    if(i>=FINAL_TEXT.length){ oldpaper.classList.add('signed'); caret.classList.add('fade'); return; }
+    const ch=FINAL_TEXT[i++];
+    typed.textContent+=ch;
+    let d=30+Math.random()*36;
+    if(',.;!?'.indexOf(ch)>-1) d+=240;
+    if(ch==='\n') d=140;
+    setTimeout(step,d);
+  })();
+}
+if(oldpaper){
+  const to=new IntersectionObserver(es=>{
+    es.forEach(en=>{ if(en.isIntersecting){ typeLetter(); to.disconnect(); } });
+  },{threshold:.35});
+  to.observe(oldpaper);
+}
+
+/* ================= wishlist ================= */
+const KEY='ukb-wishlist-v1';
+const wishes=$$('.wish');
+const fill=$('#wishFill'), countEl=$('#wishCount'), doneEl=$('#wishDone'), wishBox=$('.wishes');
+function loadWishes(){
+  let saved=[];
+  try{ saved=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){}
+  wishes.forEach(w=>{
+    const c=w.querySelector('input');
+    const on=saved.indexOf(c.id)>-1;
+    c.checked=on;
+    w.classList.toggle('checked',on);
+  });
+}
+function saveWishes(){
+  const s=wishes.filter(w=>w.querySelector('input').checked).map(w=>w.querySelector('input').id);
+  try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){}
+}
+function burst(el){
+  if(RM) return;
+  for(let i=0;i<18;i++){
+    const s=document.createElement('i');
+    s.className='spark';
+    const a=Math.PI*2*i/18, d=60+Math.random()*70;
+    s.style.setProperty('--dx',Math.cos(a)*d+'px');
+    s.style.setProperty('--dy',Math.sin(a)*d*.6+'px');
+    s.style.animationDelay=(Math.random()*.15)+'s';
+    el.appendChild(s);
+    setTimeout(()=>{ if(s.parentNode) s.parentNode.removeChild(s); },1200);
+  }
+}
+function updateWishes(){
+  const n=wishes.filter(w=>w.querySelector('input').checked).length;
+  fill.style.width=(n/wishes.length*100)+'%';
+  countEl.textContent=n+' of '+wishes.length+' dreams chosen';
+  const all=n===wishes.length;
+  doneEl.classList.toggle('show',all);
+  if(all&&!wishBox.dataset.burst){ wishBox.dataset.burst='1'; burst(wishBox); }
+}
+wishes.forEach(w=>{
+  const c=w.querySelector('input');
+  c.addEventListener('change',()=>{
+    w.classList.toggle('checked',c.checked);
+    saveWishes(); updateWishes();
+  });
+});
+loadWishes(); updateWishes();
+
+/* ================= lightbox ================= */
+const lb=$('#lightbox'), lbImg=$('#lbImg'), lbCap=$('#lbCap'), lbLink=$('#lbLink'), lbClose=$('#lbClose');
+let lastFocus=null;
+function openLB(fig){
+  lastFocus=document.activeElement;
+  const img=fig.querySelector('img');
+  lbImg.src=img.getAttribute('src');
+  lbImg.alt=img.alt||'';
+  lbCap.textContent=fig.getAttribute('data-cap')||'';
+  lbLink.href=fig.getAttribute('data-file')||'#';
+  lb.classList.add('show');
+  lbClose.focus();
+}
+function closeLB(){
+  lb.classList.remove('show');
+  if(lastFocus&&lastFocus.focus) lastFocus.focus();
+}
+$$('figure.photo').forEach(f=>{
+  const b=f.querySelector('.imgbtn');
+  if(b) b.addEventListener('click',()=>openLB(f));
+});
+lb.addEventListener('click',e=>{ if(e.target===lb) closeLB(); });
+lbClose.addEventListener('click',closeLB);
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&lb.classList.contains('show')) closeLB(); });
+
+/* ================= graceful image fallbacks ================= */
+function markBroken(img){
+  const f=img.closest('figure');
+  if(f) f.classList.add('broken');
+  img.style.display='none';
+}
+$$('.photo img').forEach(img=>{
+  img.addEventListener('error',()=>markBroken(img),{once:true});
+  if(img.complete&&img.naturalWidth===0) markBroken(img);
+});
+})();
+</script>
+</body>
+</html>
